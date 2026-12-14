@@ -1,0 +1,87 @@
+import random
+import sys
+import time
+
+BOLD = '\033[1m'
+END = '\033[0m'
+
+
+def guess_the_number():
+    print(f"You have selected {BOLD}Guess the Number{END}.")
+
+    secret_number = random.randint(1, 100)
+    attempts = 0
+    print("I'm thinking of a number between 1 and 100.")
+
+    while True:
+        try:
+            guess = int(input("\nEnter your guess: "))
+            time.sleep(0.75)
+        except ValueError:
+            print("That doesn't work! Try Again.")
+            continue
+
+        attempts += 1
+
+        if guess > secret_number:
+            print("Lower!")
+        elif guess < secret_number:
+            print("Higher!")
+        else:
+            time.sleep(1)
+            print(f"Congratulations! You guessed {BOLD}{secret_number}{END} in {BOLD}{attempts}{END} attempts, you numpty!")
+            break 
+
+    while True:
+        playoption = input(f"{BOLD}Quit{END} or {BOLD}Menu{END}? ").strip().lower()
+        if playoption == "menu":
+            return
+        elif playoption == "quit":
+            sys.exit()
+        else:
+            print("Invalid option")
+
+def tic_tac_toe():
+    print(f"You have selected {BOLD}Rock Paper Scissors{END}.")
+    
+
+
+while True:
+    print(f"Welcome to {BOLD}Party Games{END}.")
+    choice = input(f"Today you have two choices, {BOLD}Guess the Number or Rock Paper Scissors?{END} ").strip().lower()
+
+    if choice in ("guess the number", "1"):
+        guess_the_number()
+    elif choice in ("tic tac toe", "2"):
+        print(f"You have selected {BOLD}Rock Paper Scissors{END}.")
+        
+        choices = ["rock", "paper", "scissors"]
+        wins_against = {
+            "rock": "scissors",
+            "paper": "rock",
+            "scissors": "paper",
+        }
+
+        while True:
+            user_choice = input("Enter rock, paper, or scissors (or 'q' to quit): ").strip().lower()
+            if user_choice == "q":
+                print("Thanks for playing!")
+                break
+
+            if user_choice not in choices:
+                print("Invalid choice. Try again.")
+                continue
+
+            computer_choice = random.choice(choices)
+            print(f"You chose {BOLD}{user_choice}{END}...")
+            time.sleep(1.5)
+            print(f"Computer chose {BOLD}{computer_choice}{BOLD}.")
+            time.sleep(0.5)
+            if user_choice == computer_choice:
+                print("It's a tie!")
+            elif wins_against[user_choice] == computer_choice:
+                print("Nice, you won!")
+            else:
+                print("Hah, you lose!")
+    else:
+        print('Invalid option, pick either Guess the Number or Rock Paper Scissors.')
